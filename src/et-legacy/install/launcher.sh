@@ -22,7 +22,7 @@ download_data() {
     mkdir -p "$DATA"
     for f in pak1.pk3 pak2.pk3 pak0.pk3; do
         [ -s "$DATA/$f" ] && continue
-        curl -fsSL --retry 3 -o "$DATA/$f.part" "$MIRROR/$f" || return 1
+        curl -fsSL --retry 3 --connect-timeout 20 --speed-limit 10000 --speed-time 30 --retry-all-errors -o "$DATA/$f.part" "$MIRROR/$f" || return 1
         echo "${SUMS[$f]}  $DATA/$f.part" | sha256sum -c --quiet - || { rm -f "$DATA/$f.part"; return 1; }
         mv "$DATA/$f.part" "$DATA/$f"
     done

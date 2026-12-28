@@ -24,7 +24,7 @@ apt-get install -y --no-install-recommends \
         zenity
 
 TMP=$(mktemp -d)
-curl -fsSL --retry 5 -o "$TMP/etl.tar.gz" "https://www.etlegacy.com/download/file/${ETL_FILE_ID}"
+curl -fsSL --retry 5 --connect-timeout 20 --speed-limit 10000 --speed-time 30 --retry-all-errors -o "$TMP/etl.tar.gz" "https://www.etlegacy.com/download/file/${ETL_FILE_ID}"
 echo "${ETL_SHA256}  $TMP/etl.tar.gz" | sha256sum -c -
 mkdir -p /opt/etlegacy
 tar -xzf "$TMP/etl.tar.gz" -C /opt/etlegacy --strip-components=1 --no-same-owner
